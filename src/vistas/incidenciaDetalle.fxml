@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controladores.IncidenciaDetalle"
+      prefWidth="600" spacing="15">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Detalles de la Incidencia"/>
+    <Separator/>
+
+    <GridPane hgap="15" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints hgrow="NEVER" minWidth="100" prefWidth="120"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="ID:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label fx:id="lblId" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Título:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <Label fx:id="lblTitulo" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+        <Label text="Autor:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <Label fx:id="lblAutor" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+        <Label text="Técnico:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <Label fx:id="lblTecnicoAsignado" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+        <Label text="Estado/Prioridad:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <HBox spacing="20" GridPane.columnIndex="1" GridPane.rowIndex="4">
+            <Label fx:id="lblEstado"/>
+            <Label fx:id="lblPrioridad"/>
+        </HBox>
+
+        <Label text="Fecha Alta:" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+        <Label fx:id="lblFechaAlta" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+        <Label text="Fecha Inicio:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+        <Label fx:id="lblFechaInicio" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+        <Label text="Fecha Fin:" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+        <Label fx:id="lblFechaFin" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+    </GridPane>
+
+    <Label text="Descripción Detallada:"/>
+    <TextArea fx:id="lblDescripcion" editable="false" wrapText="true" prefHeight="150" VBox.vgrow="ALWAYS"/>
+    
+    <Label text="Solución:"/>
+    <TextArea fx:id="txtSolucion" editable="false" wrapText="true" prefHeight="100" VBox.vgrow="NEVER"/>
+
+    <Separator/>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button text="Cerrar" onAction="#onCerrar"/>
+    </HBox>
+
+</VBox>

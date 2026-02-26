@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controladores.ResolverIncidencia"
+      spacing="15"
+      prefWidth="450.0"
+      stylesheets="@/resources/css/estilos.css">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label fx:id="lblTituloIncidencia"/>
+    <Separator styleClass="separador-visible"/>
+
+    <GridPane hgap="15" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints hgrow="NEVER" minWidth="100" prefWidth="120"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Estado:" styleClass="label-bold"
+               GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <ComboBox fx:id="cmbEstado" prefWidth="250.0"
+                  GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+        <Label text="Prioridad:" styleClass="label-bold"
+               GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="cmbPrioridad" prefWidth="250.0"
+                  GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+    </GridPane>
+
+    <Label text="Comentario:"/>
+    <TextArea fx:id="txtComentario"
+              styleClass="textarea-wrap"
+              prefHeight="100"
+              VBox.vgrow="ALWAYS"
+              promptText="Describe el cambio realizado o el avance."/>
+
+    <Separator styleClass="separador-visible"/>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10">
+        <Button text="Cancelar"
+                onAction="#onCancelar"/>
+        <Button text="Guardar Cambios"
+                onAction="#onGuardar"/>
+    </HBox>
+
+</VBox>

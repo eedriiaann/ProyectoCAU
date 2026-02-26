@@ -1,0 +1,29 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controladores.IncidenciaForm"
+            prefHeight="400.0" prefWidth="600.0"
+            stylesheets="@/resources/css/estilos.css">
+
+    <VBox spacing="12" layoutX="40" layoutY="30">
+
+        <Label text="Modifica la incidencia" styleClass="titulo-principal"/>
+
+        <Label text="Título"/>
+        <TextField fx:id="txtTitulo" prefWidth="400"/>
+
+        <Label text="Descripción"/>
+        <TextArea fx:id="txtDescripcion" prefWidth="400" prefHeight="120" styleClass="textarea-wrap"/>
+
+        <Label text="Prioridad"/>
+        <ComboBox fx:id="cbPrioridad" prefWidth="200"/>
+
+        <Button fx:id="btnCrear"
+                text="Actualizar incidencia"
+                styleClass="button-crear"
+                onAction="#onGuardar"/>
+    </VBox>
+
+</AnchorPane>

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controladores.MainViewAdministrador"
+            prefWidth="1600" prefHeight="800"
+            stylesheets="@/resources/css/estilos.css">
+    <top>
+        <VBox>
+            <MenuBar>
+                <menus>
+                    <Menu text="Filtros">
+                        <MenuItem text="Mostrar Todas" onAction="#onCambiarFiltro" fx:id="menuItemTodas"/>
+                        <SeparatorMenuItem/>
+                        <MenuItem text="Mostrar: Pendientes" onAction="#onCambiarFiltro" fx:id="menuItemPendientes"/>
+                        <MenuItem text="Mostrar: En Proceso" onAction="#onCambiarFiltro" fx:id="menuItemEnProceso"/>
+                        <MenuItem text="Mostrar: En Espera" onAction="#onCambiarFiltro" fx:id="menuItemEspera"/>
+                        <MenuItem text="Mostrar: Cerradas" onAction="#onCambiarFiltro" fx:id="menuItemCerradas"/>
+                    </Menu>
+
+                    <Menu text="Administración">
+                        <MenuItem text="Gestionar Usuarios/Técnicos" onAction="#onGestionarUsuarios"/>
+                    </Menu>
+
+                </menus>
+            </MenuBar>
+
+            <HBox spacing="10" styleClass="barra-superior">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <Label text="Administrador" styleClass="barra-superior-texto"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button onAction="#onRefrescar">
+                    <graphic>
+                        <ImageView fitHeight="24" fitWidth="24">
+                            <image>
+                                <Image url="@/resources/images/refresh_icon.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+            </HBox>
+
+        </VBox>
+    </top>
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <TableView fx:id="tablaIncidencias" styleClass="table-view sombra-suave" prefHeight="700">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="colTitulo" text="Título" prefWidth="250"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+                    <TableColumn fx:id="colPrioridad" text="Prioridad" prefWidth="100"/>
+                    <TableColumn fx:id="colTecnico" text="Técnico asignado" prefWidth="180"/>
+                    <TableColumn fx:id="colAutor" text="Autor" prefWidth="180"/>
+                    <TableColumn fx:id="colFechaAlta" text="Fecha alta" prefWidth="150"/>
+                </columns>
+            </TableView>
+
+        </VBox>
+    </center>
+
+    <left>
+        <ToolBar orientation="VERTICAL">
+            <items>
+                <Button text="Asignar"
+                        onAction="#onAsignarTecnico"
+                        contentDisplay="TOP"
+                        maxWidth="Infinity"
+                        HBox.hgrow="ALWAYS"
+                        styleClass="button-verde">
+                    <graphic>
+                        <ImageView fitHeight="40" fitWidth="40">
+                            <image>
+                                <Image url="@/resources/images/asign_icon.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="btnCerrarReabrir"
+                        text="Cerrar/Abrir"
+                        onAction="#onCerrarReabrirIncidencia"
+                        contentDisplay="TOP"
+                        maxWidth="Infinity"
+                        HBox.hgrow="ALWAYS"
+                        styleClass="button-verde">
+                    <graphic>
+                        <ImageView fitHeight="40" fitWidth="40">
+                            <image>
+                                <Image url="@/resources/images/reopen_icon.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+
+
+                <Separator styleClass="separador-visible"/>
+
+                <Button text="Detalles"
+                        onAction="#onVerDetalles"
+                        contentDisplay="TOP"
+                        maxWidth="Infinity"
+                        HBox.hgrow="ALWAYS"
+                        styleClass="button-azul">
+                    <graphic>
+                        <ImageView fitHeight="40" fitWidth="40">
+                            <image>
+                                <Image url="@/resources/images/view_details_icon.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+
+
+                <Button text="Histórico"
+                        onAction="#onVerHistorico"
+                        contentDisplay="TOP"
+                        maxWidth="Infinity"
+                        HBox.hgrow="ALWAYS"
+                        styleClass="button-azul">
+                    <graphic>
+                        <ImageView fitHeight="40" fitWidth="40">
+                            <image>
+                                <Image url="@/resources/images/historial_icon.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+
+                <Separator styleClass="separador-visible"/>
+
+                <Button text="Eliminar"
+                        onAction="#onDarDeBajaIncidencia"
+                        contentDisplay="TOP"
+                        maxWidth="Infinity"
+                        HBox.hgrow="ALWAYS"
+                        styleClass="button-rojo">
+                    <graphic>
+                        <ImageView fitHeight="40" fitWidth="40">
+                            <image>
+                                <Image url="@/resources/images/delete_icon.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+
+                <Button fx:id="btnEliminarCerradas"
+                        text="Eliminar Cerradas"
+                        onAction="#onEliminarIncidenciasCerradas"
+                        contentDisplay="TOP"
+                        maxWidth="Infinity"
+                        HBox.hgrow="ALWAYS"
+                        styleClass="button-rojo">
+                    <graphic>
+                        <ImageView fitHeight="40" fitWidth="40">
+                            <image>
+                                <Image url="@/resources/images/delete_forever_icon.png"/>
+                            </image>
+                        </ImageView>
+                    </graphic>
+                </Button>
+
+            </items>
+        </ToolBar>
+    </left>
+
+</BorderPane>
